@@ -165,6 +165,7 @@ SHARED_SKILLS=(
   noriba-messaging
   noriba-subagent-driven-development
   noriba-terminal
+  noriba-guided-tour
   noriba-viewer
 )
 SKILL_DIRS=(
