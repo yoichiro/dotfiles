@@ -31,5 +31,11 @@ function global:prompt {
     # Success: cyan '>', Failure: red '>'
     $arrowColor = if ($lastExitOk) { "`e[36m" } else { "`e[31m" }
 
-    "📁 `e[36m$displayPath`e[0m$branch $arrowColor>`e[0m "
+    # One icon per month, January first. Looked up on every render so an open
+    # session rolls over with the calendar. Single code points only: emoji that
+    # need a variation selector break the cursor position in Windows Terminal.
+    $monthIcons = '🎍', '⛄', '🎎', '🌸', '🎏', '☔', '🎋', '🌻', '🎑', '🎃', '🍁', '🎄'
+    $icon = $monthIcons[(Get-Date).Month - 1]
+
+    "$icon `e[36m$displayPath`e[0m$branch $arrowColor>`e[0m "
 }

@@ -172,7 +172,7 @@ $EDITOR ~/.paths.local ~/.envs.local
 ## Windows 11 support (PowerShell 7, Claude Code, Codex CLI, Antigravity CLI)
 
 On Windows 11, the unified installer `install.ps1` configures:
-- **PowerShell 7 Prompt**: Sourced from `powershell/prompt.ps1` via `$PROFILE`, displaying cwd (`~` shortened) and Git branch in a single line matching Claude Code / Antigravity CLI status lines.
+- **PowerShell 7 Prompt**: Sourced from `powershell/prompt.ps1` via `$PROFILE`, displaying cwd (`~` shortened) and Git branch in a single line matching Claude Code / Antigravity CLI status lines. The leading icon follows the month (January to December: 🎍 ⛄ 🎎 🌸 🎏 ☔ 🎋 🌻 🎑 🎃 🍁 🎄) in the prompt and in both Windows status lines; `powershell/tests/monthly-icon.test.ps1` checks all three.
 - **Claude Code**: Symlinks `~/.claude/` files and skills under `claude/windows/` and `claude/`.
 - **Antigravity CLI**: Symlinks `~/.gemini/` files/skills via `gemini/install.ps1` and configures `statusLine` in `~/.gemini/antigravity-cli/settings.json`.
 - **Codex CLI**: Symlinks `~/.codex/AGENTS.md` and `~/.agents/skills/` via `codex/install.ps1`.

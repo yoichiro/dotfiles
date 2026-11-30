@@ -10,7 +10,7 @@ ported — see the root `README.md` for the reasoning. Only Claude Code's own
 | File | Windows target | Purpose |
 |---|---|---|
 | `settings.json` | `~/.claude/settings.json` | Same shape as the Unix `claude/settings.json`. `statusLine` invokes `statusline-command.ps1` (see below). |
-| `statusline-command.ps1` | `~/.claude/statusline-command.ps1` | `statusLine` command — reads Claude Code's JSON on stdin and prints `📁 <cwd>  🌿 <git branch>[⚠️]`. Slim by design (see below). |
+| `statusline-command.ps1` | `~/.claude/statusline-command.ps1` | `statusLine` command — reads Claude Code's JSON on stdin and prints `<monthly icon> <cwd>  🌿 <git branch>[⚠️]`. Slim by design (see below). |
 | `mcp-setup.ps1` | _(run manually)_ | Registers all user-scoped MCP servers. Reads tokens from `~/.envs.local.ps1`. |
 | `install.ps1` | _(run once)_ | Creates the symlinks from `~/.claude/…` into this repo. |
 
@@ -97,7 +97,8 @@ icacls $HOME\.envs.local.ps1 /inheritance:r /grant:r "$($env:USERNAME):(R,W)"
 ## About the Windows status line
 
 Windows uses a **slim `pwsh` status line** (`statusline-command.ps1`) that
-mirrors the interactive PowerShell `$PROFILE` prompt — a cyan `📁 <cwd>`
+mirrors the interactive PowerShell `$PROFILE` prompt — the icon of the current month (🎄 in December; the table lives in
+the script), a cyan `<cwd>`
 plus a yellow `🌿 <branch>` (with a `⚠️` marker when the tree is dirty).
 `settings.json` invokes it as:
 

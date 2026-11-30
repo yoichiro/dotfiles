@@ -52,4 +52,9 @@ if ($rawPath -and (Get-Command git -ErrorAction SilentlyContinue)) {
     }
 }
 
-Write-Output "📁 `e[36m$displayPath`e[0m$branch"
+# One icon per month, January first; keep in sync with powershell/prompt.ps1.
+# Single code points only: emoji that need a variation selector break widths.
+$monthIcons = '🎍', '⛄', '🎎', '🌸', '🎏', '☔', '🎋', '🌻', '🎑', '🎃', '🍁', '🎄'
+$icon = $monthIcons[(Get-Date).Month - 1]
+
+Write-Output "$icon `e[36m$displayPath`e[0m$branch"
