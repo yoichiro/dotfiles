@@ -115,6 +115,7 @@ SHARED_SKILLS=(
   noriba-subagent-driven-development
   noriba-terminal
   noriba-guided-tour
+  noriba-list
   noriba-viewer
 )
 SKILL_DIRS=(
