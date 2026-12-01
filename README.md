@@ -54,6 +54,7 @@ file is never edited, so `git pull` in `~/.zprezto` keeps working.
 | `gemini/install.ps1` | _(executed manually)_ | Windows installer: creates `~/.gemini/` symlinks (`GEMINI.md` and shared skills) for Antigravity / Gemini CLI |
 | `gemini/uninstall.ps1` | _(executed manually)_ | Windows uninstaller: removes `~/.gemini/` symlinks and restores backups |
 | `gemini/mcp-setup.sh` | _(executed manually)_ | Bootstrap script: registers all user-scoped MCP servers for Gemini CLI via `gemini mcp add`. Tokens read from `~/.envs.local`. Idempotent. |
+| `gemini/mcp-setup.ps1` | _(executed manually)_ | PowerShell MCP bootstrap for Gemini CLI on Windows. Registers only `activity-reporting` into `~/.gemini/settings.json`. Token read from `~/.envs.local.ps1`. Idempotent. |
 | `gemini/plugin-setup.sh` | _(executed manually)_ | Bootstrap script: installs/updates Antigravity CLI plugins (e.g. `superpowers`). Idempotent. |
 | `gemini/plugin-setup.ps1` | _(executed manually)_ | PowerShell version of `plugin-setup.sh` for Windows. Idempotent. |
 | `gemini/statusline-command.sh` | `~/.gemini/antigravity-cli/statusline-command.sh` | Antigravity CLI status line script for Unix / WSL (seasonal theme) |
@@ -181,6 +182,7 @@ git clone <repo-url> $HOME\.dotfiles
 pwsh -File $HOME\.dotfiles\install.ps1 -DryRun   # preview
 pwsh -File $HOME\.dotfiles\install.ps1           # apply
 pwsh -File $HOME\.dotfiles\claude\windows\mcp-setup.ps1         # optional: Claude Code MCP
+pwsh -File $HOME\.dotfiles\gemini\mcp-setup.ps1                 # optional: Gemini CLI MCP (activity-reporting only)
 pwsh -File $HOME\.dotfiles\gemini\plugin-setup.ps1              # optional: Antigravity CLI plugins
 ```
 

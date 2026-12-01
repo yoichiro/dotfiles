@@ -85,7 +85,8 @@ IAB=$(jq -n --arg tok "$MCP_IAB_TOKEN" '{
 }')
 
 ADVOCU=$(jq -n --arg tok "$MCP_ADVOCU_TOKEN" '{
-  command: "advocu-mcp-server",
+  command: "npx",
+  args: ["-y", "advocu-mcp-server"],
   env: { ADVOCU_ACCESS_TOKEN: $tok }
 }')
 
