@@ -125,3 +125,4 @@ if ($DryRun) {
 Write-Host "Next steps:"
 Write-Host "  pwsh -File `"$geminiDir\statusline-setup.ps1`" # to configure Antigravity CLI statusLine"
 Write-Host "  pwsh -File `"$geminiDir\plugin-setup.ps1`"     # to install Antigravity CLI plugins"
+Write-Host "  pwsh -File `"$geminiDir\mcp-setup.ps1`"        # to register Gemini CLI MCP servers"

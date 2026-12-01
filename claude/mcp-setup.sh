@@ -58,7 +58,7 @@ add chrome-devtools "$(jq -n \
 
 add activity-reporting "$(jq -n \
   --arg tok "$MCP_ADVOCU_TOKEN" \
-  '{command:"advocu-mcp-server", env:{ADVOCU_ACCESS_TOKEN:$tok}}')"
+  '{type:"stdio", command:"npx", args:["-y","advocu-mcp-server"], env:{ADVOCU_ACCESS_TOKEN:$tok}}')"
 
 add google-developer-knowledge "$(jq -n \
   --arg key "$MCP_GDK_API_KEY" \

@@ -92,7 +92,9 @@ Add-McpServer chrome-devtools ([ordered]@{
 })
 
 Add-McpServer activity-reporting ([ordered]@{
-    command = 'advocu-mcp-server'
+    type    = 'stdio'
+    command = 'npx'
+    args    = @('-y', 'advocu-mcp-server')
     env     = [ordered]@{ ADVOCU_ACCESS_TOKEN = $env:MCP_ADVOCU_TOKEN }
 })
 
