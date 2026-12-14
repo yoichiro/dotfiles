@@ -23,10 +23,17 @@
     "modern-web-guidance@googlechrome": true,
     "chrome-devtools-mcp@claude-plugins-official": true,
     "document-skills@anthropic-agent-skills": true,
+    "product-management@knowledge-work-plugins": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "cc-plugin-you-should-know@builtin": false
   },
   "extraKnownMarketplaces": {
+    "knowledge-work-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/knowledge-work-plugins"
+      }
+    },
     "anthropic-agent-skills": {
       "source": {
         "source": "github",

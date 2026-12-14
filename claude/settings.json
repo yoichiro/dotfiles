@@ -21,9 +21,16 @@
     "superpowers@claude-plugins-official": true,
     "modern-web-guidance@googlechrome": true,
     "chrome-devtools-mcp@claude-plugins-official": true,
-    "document-skills@anthropic-agent-skills": true
+    "document-skills@anthropic-agent-skills": true,
+    "product-management@knowledge-work-plugins": true
   },
   "extraKnownMarketplaces": {
+    "knowledge-work-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/knowledge-work-plugins"
+      }
+    },
     "anthropic-agent-skills": {
       "source": {
         "source": "github",
