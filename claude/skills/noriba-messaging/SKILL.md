@@ -74,7 +74,8 @@ closing the terminal) removes it.
 4. **Joining publishes this terminal's screen** and its waiting
    notification text to the other machines' noriba of the same project. Joining
    also means that noriba can type a reply into this terminal (text plus Enter,
-   arrow keys, Esc, Tab, Ctrl+C), not only watch it. Pass `--no-screen` when
+   arrow keys, Esc, Tab, Ctrl+C and, since v1.1.0, Backspace, Delete, Home and
+   End), not only watch it. Pass `--no-screen` when
    the user wants neither.
 5. **Never pass `--raw`** from an agent terminal: it removes the sender
    header, and it exists for a plain shell that runs delivered commands.
@@ -153,6 +154,13 @@ message it answers.
   message (about 2.3 seconds for 1,000 characters, 30 seconds at most). An agent
   TUI such as Codex takes an Enter that comes with the paste, or before it has
   taken the paste in, as a newline.
+- "Delivered" means the receiving noriba accepted the message, not that it has
+  been pasted. When a person is typing in a destination terminal whose program
+  reports its status (Claude Code, Codex CLI, Antigravity CLI), the paste waits
+  until they submit, or until 3 minutes after their last key. If that program
+  exits while the message waits, the message stays held with no time limit
+  until a person presses `Deliver` there or such a program starts again. So an
+  answer can come late; do not resend because a reply is slow.
 - A terminal opened by `noriba-cli terminal open` with a command holds a
   delivered message until its program reads input (bracketed paste is on and
   the terminal has printed nothing for 1 second, 30 seconds at most), so a
@@ -227,6 +235,7 @@ table for `list`, `Message delivered to N terminal(s)` for `send`, and for
 | 1 | `failed to send message: address paused after an authentication failure; retrying after HH:MM` | The address of that terminal is paused after a failed authentication (usually a different passcode on that machine); nothing was sent. Tell the user the time and ask them to check the passcode there. |
 | 1 | `unknown terminal` | noriba no longer knows this terminal; the user should reopen it. |
 | 1 | `cannot communicate with noriba` / `corrupted response` | noriba did not answer; it may have been closed or be busy. Not for `msg send` after its request was written: an unanswered or unreadable answer there is the exit-3 `delivery uncertain: noriba did not answer ...` row above. |
+| not 0 | `noriba-cli: hint: a sandbox may be keeping noriba-cli from reaching noriba ...` (a line after `cannot communicate with noriba`, or after a WSL error) | A permission error kept `noriba-cli` from noriba, and a sandbox around you may be the reason. Tell the user so, and give them the address in that line. |
 | 127 / not found | `noriba-cli: command not found` | `noriba-cli` is not on PATH: noriba is probably not the host terminal. |
 
 Report errors in a sentence, quoting the error text; do not loop on retries.
